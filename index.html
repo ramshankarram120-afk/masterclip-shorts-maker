@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AI MasterClip Shorts Maker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">MC</span><div><b>MasterClip</b><small>Shorts Maker</small></div></div>
+    <span class="pill">Android friendly</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR VIDEO → SHORTS</p>
+      <h1>लंबे वीडियो से<br><em>Shorts</em> बनाओ।</h1>
+      <p class="muted">वीडियो चुनो, क्लिप का हिस्सा तय करो और MP4 डाउनलोड करो।</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. वीडियो जोड़ें</h2>
+      <label class="upload" for="videoFile"><span class="uploadIcon">＋</span><b>Gallery से वीडियो चुनें</b><small>MP4, MOV, WEBM आदि</small></label>
+      <input id="videoFile" type="file" accept="video/*" hidden>
+      <div class="or">या YouTube लिंक डालें</div>
+      <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+      <p class="hint">YouTube लिंक अभी केवल reference के लिए है। वीडियो प्रोसेस करने के लिए अपनी वीडियो फ़ाइल चुनें।</p>
+      <video id="preview" controls playsinline hidden></video>
+      <p id="fileName" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Short की अवधि चुनें</h2>
+      <div class="fields">
+        <label>शुरुआत (सेकंड)<input id="start" type="number" min="0" value="0"></label>
+        <label>अंत (सेकंड)<input id="end" type="number" min="1" value="30"></label>
+      </div>
+      <label class="check"><input id="vertical" type="checkbox" checked> 9:16 vertical Shorts format में crop करें</label>
+      <button id="makeBtn" class="primary" disabled>क्लिप बनाएं</button>
+      <p id="status" class="status">पहले Gallery से वीडियो चुनें।</p>
+      <a id="download" class="download" hidden download="my-short.mp4">MP4 डाउनलोड करें</a>
+    </section>
+
+    <section class="panel">
+      <h2>3. Approval और पोस्टिंग</h2>
+      <p class="muted">यह शुरुआती वर्ज़न वीडियो क्लिप बनाता है। YouTube/Instagram पर ऑटो-पोस्टिंग अभी कनेक्ट नहीं है। पोस्ट करने से पहले तुम वीडियो चेक करोगे।</p>
+      <div class="approval"><span>✓</span><div><b>Manual approval</b><small>तुम्हारी मंज़ूरी के बिना कुछ पोस्ट नहीं होगा।</small></div></div>
+    </section>
+    <footer>Prototype v0.1 · वीडियो प्रोसेसिंग तुम्हारे ब्राउज़र में होती है।</footer>
+  </main>
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+  <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
